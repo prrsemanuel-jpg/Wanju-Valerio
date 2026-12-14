@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" fill="none" role="img" aria-label="Logo Wanju Valerio">
+  <defs>
+    <linearGradient id="bgGrad" x1="12" y1="8" x2="108" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF7B8E"/>
+      <stop offset="100%" stop-color="#E04B66"/>
+    </linearGradient>
+    <linearGradient id="starGrad" x1="40" y1="26" x2="86" y2="90" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF6D6"/>
+      <stop offset="100%" stop-color="#FFD166"/>
+    </linearGradient>
+  </defs>
+  <!-- Rounded badge base -->
+  <rect x="6" y="6" width="108" height="108" rx="30" fill="url(#bgGrad)"/>
+  <rect x="12" y="12" width="96" height="96" rx="24" stroke="#FFFBF5" stroke-opacity="0.35" stroke-width="2.5"/>
+  <!-- Playful gift/toy-box silhouette with W smile monogram -->
+  <path d="M32 46C32 41.5817 35.5817 38 40 38H80C84.4183 38 88 41.5817 88 46V78C88 84.6274 82.6274 90 76 90H44C37.3726 90 32 84.6274 32 78V46Z" fill="#FFFBF5"/>
+  <!-- Cute rounded bow / ears on top -->
+  <path d="M46 38C41 30 45 21 53 24C57 25.5 59 31 60 35C61 31 63 25.5 67 24C75 21 79 30 74 38" stroke="url(#starGrad)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Friendly stylized "W" + kawaii blush dots inside -->
+  <path d="M43 55L50 74L60 59L70 74L77 55" stroke="#E04B66" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="43" cy="75" r="3.5" fill="#FFB3BE"/>
+  <circle cx="77" cy="75" r="3.5" fill="#FFB3BE"/>
+  <!-- Tiny sparkle -->
+  <path d="M92 26L94 31L99 33L94 35L92 40L90 35L85 33L90 31L92 26Z" fill="#FFD166"/>
+</svg>

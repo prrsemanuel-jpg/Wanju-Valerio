@@ -1,0 +1,1803 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wanju Valerio — Catálogo de Regalos y Coleccionables</title>
+  <meta name="description" content="Catálogo interactivo de armables, dulces, squishy, juguetes, peluches y tarjetas coleccionables." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Outfit:wght@500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- =========================================================
+       PANTALLA DE BIENVENIDA AL ENTRAR AL SITIO
+       Fondo con el logo del sitio + 2 opciones: Clienta o Administradora
+       ========================================================= -->
+  <div
+    class="welcome-gate"
+    id="welcome-gate"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="welcome-title"
+    hidden
+  >
+    <div class="welcome-bg-logo" aria-hidden="true">
+      <img src="assets/images/logo.svg" alt="" id="welcome-bg-logo-img" />
+    </div>
+
+    <div class="welcome-card">
+      <div class="welcome-emblem">
+        <img src="assets/images/logo.svg" alt="Logo Wanju Valerio" id="welcome-emblem-img" width="76" height="76" />
+      </div>
+
+      <span class="register-eyebrow">Bienvenida a <span id="welcome-store-name">Wanju Valerio</span></span>
+      <h2 class="welcome-title" id="welcome-title">¿Cómo deseas ingresar?</h2>
+      <p class="welcome-subtitle">
+        Selecciona una opción para entrar al catálogo:
+      </p>
+
+      <div class="welcome-choices">
+        <button type="button" class="welcome-choice-btn is-client" id="welcome-client-btn">
+          <span class="welcome-choice-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+          </span>
+          <span class="welcome-choice-text">
+            <strong>Soy Clienta</strong>
+            <small>Ver el catálogo, elegir colores y realizar mi pedido</small>
+          </span>
+        </button>
+
+        <button type="button" class="welcome-choice-btn is-admin" id="welcome-admin-btn">
+          <span class="welcome-choice-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </span>
+          <span class="welcome-choice-text">
+            <strong>Acceso Privado</strong>
+            <small>Ingreso con clave para gestionar productos, fotos, ventas y clientas</small>
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       HEADER TIPO BANNER
+       - Superior izquierda: Logo
+       - Superior derecha: Nombre de la página
+       ========================================================= -->
+  <header class="site-banner" id="inicio">
+    <div class="banner-backdrop" aria-hidden="true">
+      <img
+        src="assets/images/banner-hero.jpg"
+        alt=""
+        class="banner-bg-image"
+        id="store-banner-img"
+        loading="eager"
+      />
+      <div class="banner-overlay"></div>
+    </div>
+
+    <div class="banner-inner container">
+      <div class="banner-top-bar">
+        <!-- Parte superior izquierda: LOGO -->
+        <a href="#inicio" class="banner-logo" aria-label="Inicio">
+          <span class="logo-frame">
+            <!-- Cambia este archivo por tu propio logo PNG/SVG -->
+            <img
+              src="assets/images/logo.svg"
+              alt="Logo Wanju Valerio"
+              id="store-logo-img"
+              width="60"
+              height="60"
+            />
+          </span>
+          <span class="logo-caption">Catálogo Oficial</span>
+        </a>
+
+        <!-- Parte superior derecha: NOMBRE DE LA PÁGINA -->
+        <div class="banner-brand">
+          <h1 class="site-title" id="store-name">Wanju Valerio</h1>
+          <p class="site-tagline" id="store-tagline">Coleccionables, Dulces y Regalos</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       BARRA DE SECCIONES (Una sección a la vez con flechas ‹ ›)
+       ========================================================= -->
+  <nav class="categories-bar" aria-label="Secciones de productos">
+    <div class="container categories-bar-inner">
+      <div class="section-switcher" aria-label="Cambiar de sección">
+        <span class="section-switcher-label">Secciones</span>
+        <div class="section-carousel-controls">
+          <button
+            type="button"
+            class="section-arrow-btn"
+            id="cat-prev-btn"
+            aria-label="Sección anterior"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+
+          <div class="section-current-pill" id="section-current-pill" aria-live="polite">
+            <span class="section-current-name" id="section-current-name">Todo</span>
+            <span class="category-pill-count" id="section-current-count">147</span>
+          </div>
+
+          <button
+            type="button"
+            class="section-arrow-btn"
+            id="cat-next-btn"
+            aria-label="Siguiente sección"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+        <div class="section-dots" id="section-dots" aria-hidden="true"></div>
+      </div>
+
+      <div class="catalog-tools">
+        <label class="search-box" for="search-input">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="search"
+            id="search-input"
+            placeholder="Buscar..."
+            autocomplete="off"
+            aria-label="Buscar productos"
+          />
+        </label>
+
+        <button
+          type="button"
+          class="reviews-star-nav-btn"
+          id="open-reviews-btn"
+          aria-label="Ver calificaciones y recomendaciones"
+          aria-controls="reviews-modal"
+          title="Calificaciones y recomendaciones"
+        >
+          <span class="nav-star-icon" aria-hidden="true">★</span>
+          <span class="nav-star-score" id="nav-reviews-score">5.0</span>
+        </button>
+
+        <button
+          type="button"
+          class="dudas-nav-btn game-nav-btn"
+          id="open-game-btn"
+          aria-label="Abrir minijuegos"
+          aria-controls="game-modal"
+          title="Jugar minijuegos Wanju"
+          hidden
+        >
+          <span aria-hidden="true">🎮</span>
+          <span>Jugar</span>
+        </button>
+
+        <button
+          type="button"
+          class="dudas-nav-btn"
+          id="open-questions-btn"
+          aria-label="Enviar o ver dudas"
+          aria-controls="questions-modal"
+          title="Dudas y preguntas"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+          <span>Dudas</span>
+        </button>
+
+        <button
+          type="button"
+          class="account-trigger-btn"
+          id="open-account-btn"
+          aria-label="Abrir tu cuenta"
+          aria-controls="account-modal"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span id="account-btn-label">Tu cuenta</span>
+        </button>
+
+        <button
+          type="button"
+          class="cart-trigger-btn"
+          id="open-cart-btn"
+          aria-label="Abrir carrito de compras"
+          aria-controls="cart-drawer"
+          aria-expanded="false"
+        >
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-trigger-label">Carrito</span>
+          <span class="cart-badge" id="cart-count" aria-live="polite">0</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- =========================================================
+       BARRA PRIVADA DE ADMINISTRADORA (Solo visible al ingresar PIN)
+       ========================================================= -->
+  <div class="admin-bar" id="admin-bar" hidden>
+    <div class="container admin-bar-inner">
+      <div class="admin-bar-status">
+        <span class="admin-dot" aria-hidden="true"></span>
+        <strong>Panel Wanju activo</strong>
+        <span class="admin-bar-hint">Toca "Editar / Foto" en cualquier producto o crea uno nuevo.</span>
+      </div>
+      <div class="admin-bar-actions">
+        <button type="button" class="btn btn-primary admin-btn-sm" id="admin-new-product-btn">
+          + Nuevo producto
+        </button>
+        <button type="button" class="btn admin-btn-accent admin-btn-sm" id="admin-open-dashboard-btn">
+          Ventas y Clientas
+        </button>
+        <button type="button" class="btn admin-btn-outline admin-btn-sm" id="admin-open-design-btn">
+          Diseño y Portada
+        </button>
+        <button type="button" class="btn admin-btn-outline admin-btn-sm" id="admin-open-config-btn">
+          Configuración
+        </button>
+        <button type="button" class="btn admin-btn-outline admin-btn-sm" id="admin-export-btn" title="Descarga el archivo products.js con todos tus cambios">
+          Descargar products.js
+        </button>
+        <button type="button" class="btn admin-btn-ghost admin-btn-sm" id="admin-logout-btn">
+          Salir
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SECCIÓN PRINCIPAL: TARJETAS DE PRODUCTOS
+       ========================================================= -->
+  <main class="catalog-main container" id="catalogo">
+    <div class="catalog-toolbar">
+      <div class="catalog-heading-group">
+        <div class="catalog-title-line">
+          <h2 class="catalog-section-title" id="active-category-title">Todo el catálogo</h2>
+          <span class="catalog-count" id="results-count">9 productos</span>
+        </div>
+        <p class="catalog-helper-hint">Haz clic en cualquier producto para abrir su tarjeta completa y ver la descripción.</p>
+      </div>
+
+      <div class="sort-control">
+        <label for="sort-select" class="sort-label">Ordenar:</label>
+        <select id="sort-select" class="sort-select">
+          <option value="featured">Destacados</option>
+          <option value="price-asc">Precio: menor a mayor</option>
+          <option value="price-desc">Precio: mayor a menor</option>
+          <option value="name-asc">Nombre: A - Z</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Grid de tarjetas de productos -->
+    <section
+      class="product-grid"
+      id="product-grid"
+      aria-live="polite"
+      aria-label="Lista de productos"
+    >
+      <!-- Las tarjetas se renderizan desde js/app.js -->
+    </section>
+
+    <!-- Estado vacío si la búsqueda no coincide -->
+    <div class="empty-state" id="empty-state" hidden>
+      <div class="empty-state-icon" aria-hidden="true">
+        <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          <line x1="8" y1="11" x2="14" y2="11"></line>
+        </svg>
+      </div>
+      <h3>No encontramos productos con ese filtro</h3>
+      <p>Prueba seleccionando otra categoría o limpiando tu búsqueda.</p>
+      <button type="button" class="btn btn-primary" id="reset-filters-btn">Ver todo el catálogo</button>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       MODAL: TARJETA COMPLETA DEL PRODUCTO CON DESCRIPCIÓN
+       ========================================================= -->
+  <div
+    class="modal-backdrop"
+    id="product-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-product-title"
+    hidden
+  >
+    <div class="modal-card" role="document">
+      <button
+        type="button"
+        class="modal-close-btn"
+        id="close-modal-btn"
+        aria-label="Cerrar tarjeta del producto"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="modal-media">
+        <img src="" alt="" id="modal-product-image" />
+        <span class="modal-category-pill" id="modal-product-category"></span>
+        <span class="modal-badge" id="modal-product-badge" hidden></span>
+      </div>
+
+      <div class="modal-content">
+        <div class="modal-header-meta">
+          <span class="modal-sku" id="modal-product-sku"></span>
+          <span class="modal-stock">
+            <span class="stock-dot" aria-hidden="true"></span>
+            Disponible
+          </span>
+        </div>
+
+        <h2 class="modal-title" id="modal-product-title"></h2>
+        <div class="modal-price-row">
+          <span class="modal-price" id="modal-product-price"></span>
+          <span class="modal-currency" id="modal-product-currency">MXN</span>
+        </div>
+
+        <!-- Descripción completa -->
+        <div class="modal-description-block">
+          <h3 class="modal-subheading">Descripción</h3>
+          <p class="modal-description" id="modal-product-description"></p>
+          <ul class="modal-specs" id="modal-product-specs"></ul>
+        </div>
+
+        <!-- Selector de colores -->
+        <div class="modal-colors-block">
+          <div class="modal-colors-header">
+            <span class="modal-subheading">Colores disponibles</span>
+            <span class="selected-color-label" id="modal-selected-color-name"></span>
+          </div>
+          <div class="modal-swatches" id="modal-color-swatches"></div>
+        </div>
+
+        <!-- Cantidad y botones de acción -->
+        <div class="modal-actions">
+          <div class="qty-stepper" aria-label="Cantidad">
+            <button type="button" class="qty-btn" id="modal-qty-minus" aria-label="Disminuir cantidad">−</button>
+            <span class="qty-value" id="modal-qty-value">1</span>
+            <button type="button" class="qty-btn" id="modal-qty-plus" aria-label="Aumentar cantidad">+</button>
+          </div>
+
+          <button type="button" class="btn btn-primary modal-add-btn" id="modal-add-to-cart-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+            Agregar al carrito
+          </button>
+        </div>
+
+        <a
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-whatsapp-outline modal-wa-btn"
+          id="modal-whatsapp-btn"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.88 11.88 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.18-3.47-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.52-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 6.99c0 5.45-4.44 9.88-9.89 9.88Zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.48-1.75-1.65-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/>
+          </svg>
+          Preguntar por este producto en WhatsApp
+        </a>
+
+        <button type="button" class="btn admin-btn-danger modal-wa-btn" id="modal-admin-edit-btn" hidden>
+          ✎ Editar nombre, descripción o foto
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       PANEL LATERAL: CARRITO DE COMPRAS
+       ========================================================= -->
+  <div class="drawer-backdrop" id="cart-drawer-backdrop" hidden></div>
+  <aside
+    class="cart-drawer"
+    id="cart-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="cart-drawer-title"
+    aria-hidden="true"
+  >
+    <div class="cart-drawer-header">
+      <div>
+        <h2 id="cart-drawer-title">Tu carrito</h2>
+        <p class="cart-subtitle" id="cart-items-summary">0 artículos seleccionados</p>
+      </div>
+      <button type="button" class="icon-close-btn" id="close-cart-btn" aria-label="Cerrar carrito">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="cart-drawer-body" id="cart-items-list">
+      <!-- Artículos del carrito -->
+    </div>
+
+    <div class="cart-drawer-footer">
+      <!-- Estado de cuenta dentro del carrito (antes de cobrar) -->
+      <div class="cart-account-box" id="cart-account-box" hidden>
+        <div class="cart-account-pending" id="cart-account-pending">
+          <div class="cart-account-pending-text">
+            <strong>Paso previo antes de pagar</strong>
+            <p>Crea tu cuenta con 4 datos rápidos para continuar con tu pedido.</p>
+          </div>
+          <button type="button" class="btn btn-primary cart-create-account-btn" id="cart-create-account-btn">
+            Crear mi cuenta para continuar
+          </button>
+        </div>
+
+        <div class="cart-account-ready" id="cart-account-ready" hidden>
+          <div class="cart-account-ready-info">
+            <span class="cart-account-badge">Cuenta lista</span>
+            <strong id="cart-account-name"></strong>
+            <span id="cart-account-meta"></span>
+          </div>
+          <button type="button" class="cart-account-edit-link" id="cart-edit-account-btn">Ver / editar</button>
+        </div>
+      </div>
+
+      <div class="cart-total-row">
+        <span>Total estimado</span>
+        <strong id="cart-total-price">$0.00</strong>
+      </div>
+      <button type="button" class="btn btn-whatsapp cart-checkout-btn" id="checkout-whatsapp-btn">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.88 11.88 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.18-3.47-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.52-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 6.99c0 5.45-4.44 9.88-9.89 9.88Zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.48-1.75-1.65-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/>
+        </svg>
+        <span id="checkout-btn-label">Enviar pedido por WhatsApp</span>
+      </button>
+      <button type="button" class="btn-link-muted" id="clear-cart-btn">Vaciar carrito</button>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       MODAL: TU CUENTA / REGISTRO (Solo 4 datos solicitados)
+       Se abre únicamente desde el botón "Tu cuenta" o desde el carrito antes de cobrar
+       ========================================================= -->
+  <div
+    class="modal-backdrop"
+    id="account-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="account-modal-title"
+    hidden
+  >
+    <div class="account-modal-card" role="document">
+      <button
+        type="button"
+        class="modal-close-btn"
+        id="close-account-modal-btn"
+        aria-label="Cerrar ventana de cuenta"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <!-- Vista 1: Formulario de creación / edición de cuenta (solo 4 datos) -->
+      <div id="account-form-view">
+        <span class="register-eyebrow" id="account-modal-eyebrow">Tu cuenta</span>
+        <h2 class="account-modal-title" id="account-modal-title">Crea tu cuenta</h2>
+        <p class="account-modal-subtitle" id="account-modal-subtitle">
+          Regístrate con estos 4 datos para guardar tu perfil y agilizar tus pedidos.
+        </p>
+
+        <form class="register-form" id="register-form" novalidate>
+          <div class="form-field">
+            <label for="reg-name">Nombre completo</label>
+            <input
+              type="text"
+              id="reg-name"
+              name="fullName"
+              placeholder="Ej. Valeria Mendoza López"
+              autocomplete="name"
+              required
+            />
+            <span class="field-error" id="err-reg-name" aria-live="polite"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="reg-location">Lugar de donde eres (punto de entrega)</label>
+            <select id="reg-location" name="location" required>
+              <option value="">Selecciona tu lugar de entrega...</option>
+            </select>
+            <span class="field-error" id="err-reg-location" aria-live="polite"></span>
+          </div>
+
+          <!-- Campos adicionales de envío: aparecen SOLO al elegir "República Mexicana" -->
+          <div class="shipping-fields-box" id="mexico-shipping-fields" hidden>
+            <div class="shipping-box-header">
+              <span class="shipping-box-title">Datos de envío nacional</span>
+              <span class="shipping-exclusive-badge">Exclusivo México</span>
+            </div>
+
+            <div class="form-row-two">
+              <div class="form-field">
+                <label for="reg-country">País</label>
+                <input
+                  type="text"
+                  id="reg-country"
+                  name="country"
+                  value="México"
+                  readonly
+                  aria-readonly="true"
+                />
+              </div>
+
+              <div class="form-field">
+                <label for="reg-state">Estado</label>
+                <select id="reg-state" name="state">
+                  <option value="">Selecciona tu estado...</option>
+                </select>
+                <span class="field-error" id="err-reg-state" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="form-row-two">
+              <div class="form-field">
+                <label for="reg-city">Ciudad</label>
+                <input
+                  type="text"
+                  id="reg-city"
+                  name="city"
+                  placeholder="Ej. Monterrey"
+                  autocomplete="address-level2"
+                />
+                <span class="field-error" id="err-reg-city" aria-live="polite"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="reg-postal">Código postal</label>
+                <input
+                  type="text"
+                  id="reg-postal"
+                  name="postalCode"
+                  placeholder="Ej. 64000"
+                  inputmode="numeric"
+                  maxlength="5"
+                  autocomplete="postal-code"
+                />
+                <span class="field-error" id="err-reg-postal" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="form-row-two">
+              <div class="form-field">
+                <label for="reg-street">Calle y número</label>
+                <input
+                  type="text"
+                  id="reg-street"
+                  name="street"
+                  placeholder="Ej. Av. Juárez #214"
+                  autocomplete="street-address"
+                />
+                <span class="field-error" id="err-reg-street" aria-live="polite"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="reg-interior">Número interior <span class="label-optional">(opcional)</span></label>
+                <input
+                  type="text"
+                  id="reg-interior"
+                  name="interior"
+                  placeholder="Ej. Depto 3B"
+                />
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="reg-colonia">Colonia</label>
+              <input
+                type="text"
+                id="reg-colonia"
+                name="colonia"
+                placeholder="Ej. Centro"
+              />
+              <span class="field-error" id="err-reg-colonia" aria-live="polite"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="reg-reference">Referencia</label>
+              <input
+                type="text"
+                id="reg-reference"
+                name="reference"
+                placeholder="Ej. Casa azul frente al parque, entre calle 2 y 4"
+              />
+              <span class="field-error" id="err-reg-reference" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="form-row-two">
+            <div class="form-field">
+              <label for="reg-phone">Número de teléfono</label>
+              <input
+                type="tel"
+                id="reg-phone"
+                name="phone"
+                placeholder="Ej. 55 1234 5678"
+                autocomplete="tel"
+                required
+              />
+              <span class="field-error" id="err-reg-phone" aria-live="polite"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="reg-email">Correo electrónico</label>
+              <input
+                type="email"
+                id="reg-email"
+                name="email"
+                placeholder="Ej. tu.correo@ejemplo.com"
+                autocomplete="email"
+                required
+              />
+              <span class="field-error" id="err-reg-email" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary register-submit-btn" id="account-submit-btn">
+            Crear mi cuenta
+          </button>
+        </form>
+      </div>
+
+      <!-- Vista 2: Resumen de cuenta cuando el usuario ya está registrado -->
+      <div class="account-profile-view" id="account-profile-view" hidden>
+        <div class="account-avatar-badge" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </div>
+        <span class="register-eyebrow">Cuenta activa</span>
+        <h2 class="account-modal-title" id="profile-greeting">Tu cuenta</h2>
+
+        <dl class="account-profile-list">
+          <div>
+            <dt>Nombre completo</dt>
+            <dd id="profile-name"></dd>
+          </div>
+          <div>
+            <dt>Lugar de donde eres</dt>
+            <dd id="profile-location"></dd>
+          </div>
+          <div>
+            <dt>Número de teléfono</dt>
+            <dd id="profile-phone"></dd>
+          </div>
+          <div>
+            <dt>Correo electrónico</dt>
+            <dd id="profile-email"></dd>
+          </div>
+          <div id="profile-shipping-row" hidden>
+            <dt>Dirección de envío</dt>
+            <dd id="profile-shipping"></dd>
+          </div>
+          <div id="profile-description-row" hidden>
+            <dt>Descripción de tu cuenta</dt>
+            <dd id="profile-description"></dd>
+          </div>
+        </dl>
+
+        <div class="account-profile-actions">
+          <button type="button" class="btn btn-primary" id="edit-account-btn">Editar mis datos</button>
+          <button type="button" class="btn-link-muted" id="logout-account-btn">Cerrar sesión</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL PRIVADO: ACCESO ADMINISTRADORA (PIN)
+       ========================================================= -->
+  <div
+    class="modal-backdrop"
+    id="admin-login-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="admin-login-title"
+    hidden
+  >
+    <div class="account-modal-card admin-pin-card" role="document">
+      <button
+        type="button"
+        class="modal-close-btn"
+        id="close-admin-login-btn"
+        aria-label="Cerrar acceso administradora"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <span class="register-eyebrow">Acceso exclusivo</span>
+      <h2 class="account-modal-title" id="admin-login-title">Acceso Privado</h2>
+      <p class="account-modal-subtitle">
+        Ingresa tu clave privada para crear nuevos productos y cambiar imágenes del catálogo.
+      </p>
+
+      <form class="register-form" id="admin-login-form" novalidate>
+        <div class="form-field">
+          <label for="admin-pin-input">Clave de acceso</label>
+          <input
+            type="password"
+            id="admin-pin-input"
+            inputmode="numeric"
+            placeholder="Ingresa tu clave"
+            autocomplete="off"
+            required
+          />
+          <span class="field-error" id="err-admin-pin" aria-live="polite"></span>
+        </div>
+        <button type="submit" class="btn btn-primary register-submit-btn">Ingresar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL PRIVADO: CREAR / EDITAR PRODUCTO E IMAGEN
+       ========================================================= -->
+  <div
+    class="modal-backdrop"
+    id="admin-editor-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="admin-editor-title"
+    hidden
+  >
+    <div class="account-modal-card admin-editor-card" role="document">
+      <button
+        type="button"
+        class="modal-close-btn"
+        id="close-admin-editor-btn"
+        aria-label="Cerrar editor de producto"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <span class="register-eyebrow">Edición de catálogo</span>
+      <h2 class="account-modal-title" id="admin-editor-title">Nuevo producto</h2>
+
+      <form class="register-form" id="admin-product-form" novalidate>
+        <!-- Vista previa y carga de imagen -->
+        <div class="admin-image-picker">
+          <div class="admin-image-preview-wrap">
+            <img src="assets/images/juguete-camara.jpg" alt="Vista previa del producto" id="admin-img-preview" />
+          </div>
+          <div class="admin-image-controls">
+            <label class="btn btn-primary admin-upload-label" for="admin-img-file">
+              Subir foto desde tu equipo
+            </label>
+            <input type="file" id="admin-img-file" accept="image/*" hidden />
+            <div class="form-field">
+              <label for="admin-img-url">O escribe la ruta / enlace de la imagen</label>
+              <input
+                type="text"
+                id="admin-img-url"
+                placeholder="Ej. assets/images/mi-producto.jpg"
+              />
+            </div>
+            <span class="admin-img-note">Puedes elegir cualquier foto JPG, PNG o WebP de tu computadora o celular.</span>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="admin-prod-title">Nombre del producto</label>
+          <input type="text" id="admin-prod-title" placeholder="Ej. Peluche Capibara Gigante" required />
+          <span class="field-error" id="err-admin-title" aria-live="polite"></span>
+        </div>
+
+        <div class="form-row-two">
+          <div class="form-field">
+            <label for="admin-prod-category">Categoría</label>
+            <select id="admin-prod-category" required>
+              <option value="armables">Armables</option>
+              <option value="dulces">Dulces</option>
+              <option value="squishy">Squishy</option>
+              <option value="juguetes">Juguetes</option>
+              <option value="peluches">Peluches</option>
+              <option value="tarjetas">Tarjetas</option>
+              <option value="sorpresa">Sorpresa</option>
+              <option value="kit-juguetes">Kit de juguetes</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="admin-prod-sku">Código / SKU <span class="label-optional">(opcional)</span></label>
+            <input type="text" id="admin-prod-sku" placeholder="Ej. WV-150" />
+          </div>
+        </div>
+
+        <div class="form-row-two">
+          <div class="form-field">
+            <label for="admin-prod-price">Precio de venta ($ MXN)</label>
+            <input type="number" id="admin-prod-price" min="0" step="0.5" placeholder="Ej. 120" required />
+            <span class="field-error" id="err-admin-price" aria-live="polite"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="admin-prod-stock">Existencias (cantidad)</label>
+            <input type="number" id="admin-prod-stock" min="0" step="1" value="1" required />
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="admin-prod-colors">Colores <span class="label-optional">(separados por coma)</span></label>
+          <input type="text" id="admin-prod-colors" placeholder="Ej. Rosa, Azul, Blanco" />
+        </div>
+
+        <div class="form-field">
+          <label for="admin-prod-desc">Descripción completa</label>
+          <textarea
+            id="admin-prod-desc"
+            rows="3"
+            placeholder="Describe el material, tamaño o detalles especiales del producto..."
+          ></textarea>
+        </div>
+
+        <div class="admin-editor-footer">
+          <button type="button" class="btn admin-btn-danger" id="admin-delete-product-btn" hidden>
+            Eliminar
+          </button>
+          <button type="submit" class="btn btn-primary admin-save-btn" id="admin-save-product-btn">
+            Guardar producto
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL PRIVADO: PANEL PROFESIONAL DE GESTIÓN WANJU
+       ========================================================= -->
+  <div
+    class="modal-backdrop"
+    id="admin-dashboard-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="admin-dashboard-title"
+    hidden
+  >
+    <div class="admin-pro-shell" role="document">
+      <!-- Barra lateral profesional -->
+      <aside class="admin-pro-sidebar" aria-label="Menú del panel privado">
+        <div class="admin-pro-brand">
+          <img src="assets/images/logo.svg" alt="" width="38" height="38" class="admin-pro-logo" />
+          <div>
+            <strong>Wanju Valerio</strong>
+            <span>Panel de gestión</span>
+          </div>
+        </div>
+
+        <nav class="admin-pro-nav" role="tablist" aria-label="Secciones del panel">
+          <button type="button" class="pro-nav-item is-active" id="tab-sales-btn" role="tab" aria-selected="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="1" x2="12" y2="23"></line>
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+            </svg>
+            <span>Ventas e ingresos</span>
+          </button>
+
+          <button type="button" class="pro-nav-item" id="tab-clients-btn" role="tab" aria-selected="false">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+            <span>Clientas y semáforo</span>
+            <span class="pro-nav-badge" id="nav-clients-count">0</span>
+          </button>
+
+          <button type="button" class="pro-nav-item" id="tab-charts-btn" role="tab" aria-selected="false">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="20" x2="18" y2="10"></line>
+              <line x1="12" y1="20" x2="12" y2="4"></line>
+              <line x1="6" y1="20" x2="6" y2="14"></line>
+            </svg>
+            <span>Gráficas</span>
+          </button>
+
+          <button type="button" class="pro-nav-item" id="tab-questions-btn" role="tab" aria-selected="false">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+            <span>Dudas</span>
+            <span class="tab-count-pill" id="admin-questions-badge" hidden>0</span>
+          </button>
+
+          <button type="button" class="pro-nav-item" id="tab-design-btn" role="tab" aria-selected="false">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+              <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+            </svg>
+            <span>Diseño y portada</span>
+          </button>
+
+          <button type="button" class="pro-nav-item" id="tab-config-btn" role="tab" aria-selected="false">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+            <span>Configuración</span>
+          </button>
+        </nav>
+
+        <div class="admin-pro-sidebar-footer">
+          <button type="button" class="btn btn-primary pro-sidebar-cta" id="pro-quick-new-prod-btn">
+            + Nuevo producto
+          </button>
+        </div>
+      </aside>
+
+      <!-- Área principal de contenido -->
+      <div class="admin-pro-main">
+        <header class="admin-pro-topbar">
+          <div>
+            <span class="pro-topbar-kicker">Panel privado</span>
+            <h2 class="pro-topbar-title" id="admin-dashboard-title">Ventas e ingresos</h2>
+          </div>
+          <button
+            type="button"
+            class="icon-close-btn"
+            id="close-admin-dashboard-btn"
+            aria-label="Cerrar panel privado"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </header>
+
+        <div class="admin-pro-scroll">
+          <!-- PESTAÑA 1: VENTAS E INGRESOS -->
+          <div class="admin-dash-pane" id="pane-sales">
+            <div class="kpi-grid">
+              <div class="kpi-card kpi-highlight">
+                <span class="kpi-label">Ingresos totales</span>
+                <strong class="kpi-value" id="kpi-total-revenue">$0.00</strong>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">Ventas registradas</span>
+                <strong class="kpi-value" id="kpi-total-sales">0</strong>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">Ticket promedio</span>
+                <strong class="kpi-value" id="kpi-avg-ticket">$0.00</strong>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">Clientas registradas</span>
+                <strong class="kpi-value" id="kpi-total-clients">0</strong>
+              </div>
+            </div>
+
+            <div class="dash-section-bar">
+              <h3>Historial de ventas</h3>
+              <button type="button" class="btn btn-primary admin-btn-sm" id="toggle-manual-sale-btn">
+                + Registrar venta
+              </button>
+            </div>
+
+            <form class="manual-sale-form" id="manual-sale-form" hidden>
+              <div class="form-row-two">
+                <div class="form-field">
+                  <label for="sale-client-name">Clienta</label>
+                  <input type="text" id="sale-client-name" placeholder="Nombre de la clienta" required />
+                </div>
+                <div class="form-field">
+                  <label for="sale-amount">Monto ($ MXN)</label>
+                  <input type="number" id="sale-amount" min="0" step="0.5" placeholder="Ej. 280" required />
+                </div>
+              </div>
+              <div class="form-row-two">
+                <div class="form-field">
+                  <label for="sale-items-desc">Productos / detalle</label>
+                  <input type="text" id="sale-items-desc" placeholder="Ej. 2x Peluche Capibara, 1x Squishy" required />
+                </div>
+                <div class="form-field">
+                  <label for="sale-category">Sección / Categoría</label>
+                  <select id="sale-category">
+                    <option value="armables">Armables</option>
+                    <option value="dulces">Dulces</option>
+                    <option value="squishy">Squishy</option>
+                    <option value="juguetes">Juguetes</option>
+                    <option value="peluches" selected>Peluches</option>
+                    <option value="tarjetas">Tarjetas</option>
+                    <option value="sorpresa">Sorpresa</option>
+                    <option value="kit-juguetes">Kit de juguetes</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="sale-status">Estado</label>
+                <select id="sale-status">
+                  <option value="Pagado">Pagado</option>
+                  <option value="Entregado">Entregado</option>
+                  <option value="Pendiente">Pendiente</option>
+                </select>
+              </div>
+              <div class="manual-sale-actions">
+                <button type="button" class="btn-link-muted" id="cancel-manual-sale-btn" style="width:auto;">Cancelar</button>
+                <button type="submit" class="btn btn-primary admin-btn-sm">Guardar venta</button>
+              </div>
+            </form>
+
+            <div class="dash-list" id="admin-sales-list"></div>
+          </div>
+
+          <!-- PESTAÑA 2: CLIENTAS Y SEMÁFORO (ALTA MOVILIDAD) -->
+          <div class="admin-dash-pane" id="pane-clients" hidden>
+            <div class="clients-kpi-strip" id="clients-kpi-strip">
+              <div class="mini-stat"><span>Total</span><strong id="cli-stat-total">0</strong></div>
+              <div class="mini-stat is-green"><span>🟢 Confiables</span><strong id="cli-stat-green">0</strong></div>
+              <div class="mini-stat is-yellow"><span>🟡 Revisar</span><strong id="cli-stat-yellow">0</strong></div>
+              <div class="mini-stat is-red"><span>🔴 Riesgo</span><strong id="cli-stat-red">0</strong></div>
+            </div>
+
+            <div class="clients-toolbar">
+              <input
+                type="search"
+                id="admin-clients-search"
+                class="clients-search-input"
+                placeholder="Buscar clienta por nombre, lugar, teléfono o correo..."
+                aria-label="Buscar clienta"
+              />
+              <button type="button" class="btn btn-primary admin-btn-sm" id="admin-new-client-btn">
+                + Nueva clienta
+              </button>
+            </div>
+
+            <div class="traffic-filter-group" id="traffic-filter-group" style="margin-bottom:1rem;">
+              <button type="button" class="traffic-filter-btn is-active" data-filter="all">Todas</button>
+              <button type="button" class="traffic-filter-btn" data-filter="green">🟢 Verde</button>
+              <button type="button" class="traffic-filter-btn" data-filter="yellow">🟡 Amarillo</button>
+              <button type="button" class="traffic-filter-btn" data-filter="red">🔴 Rojo</button>
+            </div>
+
+            <!-- Editor completo de cuenta (crear o editar cualquier clienta con máxima movilidad) -->
+            <form class="admin-client-edit-form" id="admin-client-edit-form" hidden>
+              <div class="dash-section-bar">
+                <h3 id="admin-client-form-title">Editar cuenta de clienta</h3>
+                <button type="button" class="btn-link-muted" id="cancel-client-edit-btn" style="width:auto;">Cancelar</button>
+              </div>
+
+              <div class="form-row-two">
+                <div class="form-field">
+                  <label for="adm-cli-name">Nombre completo</label>
+                  <input type="text" id="adm-cli-name" placeholder="Ej. Valeria Mendoza" required />
+                </div>
+                <div class="form-field">
+                  <label for="adm-cli-location">Lugar de entrega</label>
+                  <select id="adm-cli-location" required></select>
+                </div>
+              </div>
+
+              <!-- Dirección de envío si la admin selecciona República Mexicana -->
+              <div class="shipping-fields-box" id="adm-cli-shipping-box" hidden>
+                <div class="shipping-box-header">
+                  <span class="shipping-box-title">Dirección de envío (República Mexicana)</span>
+                  <span class="shipping-exclusive-badge">Exclusivo México</span>
+                </div>
+                <div class="form-row-two">
+                  <div class="form-field">
+                    <label for="adm-cli-state">Estado</label>
+                    <select id="adm-cli-state"></select>
+                  </div>
+                  <div class="form-field">
+                    <label for="adm-cli-city">Ciudad</label>
+                    <input type="text" id="adm-cli-city" placeholder="Ej. Monterrey" />
+                  </div>
+                </div>
+                <div class="form-row-two">
+                  <div class="form-field">
+                    <label for="adm-cli-postal">Código postal</label>
+                    <input type="text" id="adm-cli-postal" maxlength="5" placeholder="Ej. 64000" />
+                  </div>
+                  <div class="form-field">
+                    <label for="adm-cli-colonia">Colonia</label>
+                    <input type="text" id="adm-cli-colonia" placeholder="Ej. Centro" />
+                  </div>
+                </div>
+                <div class="form-row-two">
+                  <div class="form-field">
+                    <label for="adm-cli-street">Calle y número</label>
+                    <input type="text" id="adm-cli-street" placeholder="Ej. Av. Juárez #214" />
+                  </div>
+                  <div class="form-field">
+                    <label for="adm-cli-interior">Núm. interior (opcional)</label>
+                    <input type="text" id="adm-cli-interior" placeholder="Ej. Depto 3B" />
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="adm-cli-ref">Referencia</label>
+                  <input type="text" id="adm-cli-ref" placeholder="Entre calles o referencia del domicilio" />
+                </div>
+              </div>
+
+              <div class="form-row-two">
+                <div class="form-field">
+                  <label for="adm-cli-phone">Teléfono</label>
+                  <input type="tel" id="adm-cli-phone" placeholder="Ej. 276 123 4567" required />
+                </div>
+                <div class="form-field">
+                  <label for="adm-cli-email">Correo electrónico</label>
+                  <input type="email" id="adm-cli-email" placeholder="Ej. clienta@correo.com" required />
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="adm-cli-traffic">Semáforo privado (solo visible para ti)</label>
+                <select id="adm-cli-traffic">
+                  <option value="green">🟢 Verde — Confiable</option>
+                  <option value="yellow">🟡 Amarillo — Revisar / Pendiente</option>
+                  <option value="red">🔴 Rojo — Riesgo / No cumple</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="adm-cli-note">Descripción de la cuenta de la clienta <span class="label-optional">(ella la puede ver, solo tú la puedes editar)</span></label>
+                <textarea id="adm-cli-note" rows="3" placeholder="Escribe aquí la descripción o detalles importantes de esta clienta..."></textarea>
+              </div>
+
+              <div class="admin-editor-footer">
+                <button type="button" class="btn admin-btn-danger" id="adm-cli-delete-btn" hidden>
+                  Eliminar cuenta
+                </button>
+                <button type="submit" class="btn btn-primary admin-save-btn" id="adm-cli-save-btn">
+                  Guardar cambios de clienta
+                </button>
+              </div>
+            </form>
+
+            <div class="dash-list" id="admin-clients-list"></div>
+          </div>
+
+          <!-- PESTAÑA 3: GRÁFICAS PRIVADAS -->
+          <div class="admin-dash-pane" id="pane-charts" hidden>
+            <div class="dash-section-bar">
+              <div>
+                <h3>¿Cómo se enteraron de nosotros?</h3>
+                <p class="chart-subtitle" id="chart-survey-summary">0 respuestas registradas</p>
+              </div>
+              <div class="chart-header-actions">
+                <button type="button" class="client-edit-trigger" id="admin-preview-survey-btn">
+                  Ver encuesta
+                </button>
+                <button type="button" class="client-edit-trigger" id="admin-reset-survey-btn">
+                  Limpiar datos
+                </button>
+              </div>
+            </div>
+
+            <div class="charts-layout">
+              <div class="chart-card chart-donut-card">
+                <div class="donut-wrap" id="survey-donut-wrap"></div>
+                <div class="donut-legend" id="survey-donut-legend"></div>
+              </div>
+
+              <div class="chart-card">
+                <h4 class="chart-card-title">Detalle por canal</h4>
+                <div class="bar-chart-list" id="survey-bars-list"></div>
+              </div>
+            </div>
+
+            <div class="chart-card" style="margin-top: 1rem;">
+              <div class="chart-card-head">
+                <h4 class="chart-card-title" style="margin:0;">¿Qué sección vende más?</h4>
+                <span class="top-category-pill" id="top-category-pill">Sin ventas aún</span>
+              </div>
+              <div class="bar-chart-list" id="category-sales-bars-list" style="margin-top:0.85rem;"></div>
+            </div>
+
+            <div class="chart-card" style="margin-top: 1rem;">
+              <h4 class="chart-card-title">Resumen de semáforo de clientas</h4>
+              <div class="bar-chart-list" id="traffic-bars-list"></div>
+            </div>
+
+            <div class="charts-layout" style="margin-top: 1rem;">
+              <div class="chart-card">
+                <h4 class="chart-card-title">Estado de pedidos</h4>
+                <div class="bar-chart-list" id="order-status-bars-list"></div>
+              </div>
+              <div class="chart-card">
+                <h4 class="chart-card-title">Inventario disponible por sección</h4>
+                <div class="bar-chart-list" id="inventory-bars-list"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PESTAÑA 4: DUDAS DE CLIENTAS -->
+          <div class="admin-dash-pane" id="pane-questions" hidden>
+            <div class="dash-section-bar">
+              <div>
+                <h3>Buzón de dudas de clientas</h3>
+                <p class="chart-subtitle">Responde aquí las preguntas de tus clientas; tus respuestas aparecerán en la ventana de Dudas.</p>
+              </div>
+            </div>
+            <div class="dash-list" id="admin-questions-list"></div>
+          </div>
+
+          <!-- PESTAÑA 5: DISEÑO, LETRAS, LOGO Y PORTADA -->
+          <div class="admin-dash-pane" id="pane-design" hidden>
+            <form class="register-form" id="admin-design-form" novalidate>
+              <div class="design-media-grid">
+                <div class="design-media-card">
+                  <span class="design-media-title">Logo de la tienda</span>
+                  <div class="design-logo-preview-wrap">
+                    <img src="assets/images/logo.svg" alt="Vista previa del logo" id="design-logo-preview" />
+                  </div>
+                  <label class="btn btn-primary admin-btn-sm" for="design-logo-file">Subir nuevo logo</label>
+                  <input type="file" id="design-logo-file" accept="image/*" hidden />
+                </div>
+
+                <div class="design-media-card">
+                  <span class="design-media-title">Imagen de portada (Banner)</span>
+                  <div class="design-banner-preview-wrap">
+                    <img src="assets/images/banner-hero.jpg" alt="Vista previa de la portada" id="design-banner-preview" />
+                  </div>
+                  <label class="btn btn-primary admin-btn-sm" for="design-banner-file">Subir nueva portada</label>
+                  <input type="file" id="design-banner-file" accept="image/*" hidden />
+                </div>
+              </div>
+
+              <div class="form-row-two">
+                <div class="form-field">
+                  <label for="design-store-name">Nombre de la página</label>
+                  <input type="text" id="design-store-name" required />
+                </div>
+                <div class="form-field">
+                  <label for="design-store-tagline">Subtítulo / lema del banner</label>
+                  <input type="text" id="design-store-tagline" />
+                </div>
+              </div>
+
+              <div class="form-row-two">
+                <div class="form-field">
+                  <label for="design-font-select">Tipo de letra (títulos)</label>
+                  <select id="design-font-select">
+                    <option value="Outfit">Outfit (Moderna y limpia)</option>
+                    <option value="Fredoka">Fredoka (Tierna / boutique)</option>
+                    <option value="Poppins">Poppins (Geométrica elegante)</option>
+                    <option value="Playfair Display">Playfair Display (Clásica editorial)</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="design-primary-color">Color principal de botones</label>
+                  <div class="color-picker-row">
+                    <input type="color" id="design-primary-color" value="#e04b66" />
+                    <div class="color-presets" id="design-color-presets">
+                      <button type="button" class="color-swatch" data-color="#e04b66" style="background:#e04b66" title="Coral"></button>
+                      <button type="button" class="color-swatch" data-color="#8a6be8" style="background:#8a6be8" title="Lila"></button>
+                      <button type="button" class="color-swatch" data-color="#2ba87c" style="background:#2ba87c" title="Menta"></button>
+                      <button type="button" class="color-swatch" data-color="#e28730" style="background:#e28730" title="Durazno"></button>
+                      <button type="button" class="color-swatch" data-color="#241d1c" style="background:#241d1c" title="Negro elegante"></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-row-two">
+                <div class="form-field">
+                  <label for="design-wa-number">WhatsApp (con código de país, ej. 52...)</label>
+                  <input type="text" id="design-wa-number" placeholder="522761222946" />
+                </div>
+                <div class="form-field">
+                  <label for="design-wa-hours">Horario visible en el footer</label>
+                  <input type="text" id="design-wa-hours" placeholder="Lun a Sáb · 10:00 – 20:00" />
+                </div>
+              </div>
+
+              <div class="admin-editor-footer">
+                <button type="button" class="btn admin-btn-danger" id="design-reset-btn">
+                  Restablecer original
+                </button>
+                <button type="submit" class="btn btn-primary admin-save-btn">
+                  Guardar diseño y portada
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- PESTAÑA 6: CONFIGURACIÓN Y RESPALDOS -->
+          <div class="admin-dash-pane" id="pane-config" hidden>
+            <form class="register-form" id="admin-config-form" novalidate>
+              <div class="config-block">
+                <h3 class="config-block-title">Seguridad y Asesor</h3>
+                <div class="form-row-two">
+                  <div class="form-field">
+                    <label for="cfg-admin-pin">Clave de acceso privada (4 a 8 dígitos)</label>
+                    <input type="text" id="cfg-admin-pin" inputmode="numeric" maxlength="8" placeholder="2946" required />
+                    <span class="field-error" id="err-cfg-pin" aria-live="polite"></span>
+                  </div>
+                  <div class="form-field">
+                    <label for="cfg-advisor-name">Nombre del asesor (WhatsApp)</label>
+                    <input type="text" id="cfg-advisor-name" placeholder="Emanuel" required />
+                  </div>
+                </div>
+              </div>
+
+              <div class="config-block">
+                <h3 class="config-block-title">Preferencias del catálogo</h3>
+                <label class="config-toggle-row" for="cfg-hide-out-of-stock">
+                  <div>
+                    <strong>Ocultar productos agotados a las clientas</strong>
+                    <small>Si está activo, los productos con 0 existencias solo los ves tú en tu panel privado.</small>
+                  </div>
+                  <input type="checkbox" id="cfg-hide-out-of-stock" class="config-checkbox" />
+                </label>
+
+                <label class="config-toggle-row" for="cfg-enable-exit-survey">
+                  <div>
+                    <strong>Activar encuesta de salida ("¿Cómo te enteraste?")</strong>
+                    <small>Muestra la encuesta rápida cuando una visitante va a salir de la página.</small>
+                  </div>
+                  <input type="checkbox" id="cfg-enable-exit-survey" class="config-checkbox" checked />
+                </label>
+              </div>
+
+              <div class="config-block">
+                <h3 class="config-block-title">Base de datos local (Respaldar y Restaurar)</h3>
+                <div class="form-row-two">
+                  <button type="button" class="btn btn-whatsapp-outline" id="cfg-backup-json-btn">
+                    Descargar respaldo (JSON)
+                  </button>
+                  <label class="btn btn-whatsapp-outline" for="cfg-restore-json-file" style="cursor:pointer;">
+                    Cargar respaldo (JSON)
+                  </label>
+                  <input type="file" id="cfg-restore-json-file" accept=".json,application/json" hidden />
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary register-submit-btn">
+                Guardar configuración
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL DE SALIDA: ¿CÓMO TE ENTERASTE DE NOSOTROS?
+       Se muestra una vez cuando el visitante va a salir de la página
+       ========================================================= -->
+  <div
+    class="modal-backdrop"
+    id="exit-survey-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="exit-survey-title"
+    hidden
+  >
+    <div class="account-modal-card exit-survey-card" role="document">
+      <button
+        type="button"
+        class="modal-close-btn"
+        id="close-exit-survey-btn"
+        aria-label="Cerrar encuesta"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div id="exit-survey-body">
+        <span class="register-eyebrow">Antes de irte</span>
+        <h2 class="account-modal-title" id="exit-survey-title">¿Cómo te enteraste de nosotros?</h2>
+        <p class="account-modal-subtitle">
+          Tu respuesta de 1 clic nos ayuda muchísimo a seguir trayendo tus favoritos.
+        </p>
+
+        <div class="survey-options-grid" id="survey-options-grid">
+          <button type="button" class="survey-option-btn" data-source="amigos">
+            <span class="survey-opt-dot" style="background:#e04b66"></span>
+            <span>Amigos</span>
+          </button>
+          <button type="button" class="survey-option-btn" data-source="familia">
+            <span class="survey-opt-dot" style="background:#f4b740"></span>
+            <span>Familia</span>
+          </button>
+          <button type="button" class="survey-option-btn" data-source="facebook">
+            <span class="survey-opt-dot" style="background:#1877f2"></span>
+            <span>Facebook</span>
+          </button>
+          <button type="button" class="survey-option-btn" data-source="instagram">
+            <span class="survey-opt-dot" style="background:#d62976"></span>
+            <span>Instagram</span>
+          </button>
+          <button type="button" class="survey-option-btn" data-source="tiktok">
+            <span class="survey-opt-dot" style="background:#111111"></span>
+            <span>TikTok</span>
+          </button>
+        </div>
+
+        <button type="button" class="btn-link-muted" id="skip-exit-survey-btn" style="margin-top:0.6rem;">
+          Ahora no, gracias
+        </button>
+      </div>
+
+      <div class="survey-thanks" id="exit-survey-thanks" hidden>
+        <div class="account-avatar-badge" style="margin-inline:auto;" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <h3>¡Muchas gracias por contarnos!</h3>
+        <p>¡Te esperamos pronto de vuelta en Wanju Valerio!</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: SALA DE MINIJUEGOS WANJU (2 juegos en 1)
+       ========================================================= -->
+  <div
+    class="modal-backdrop"
+    id="game-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="game-modal-title"
+    hidden
+  >
+    <div class="account-modal-card game-modal-card" role="document">
+      <button
+        type="button"
+        class="modal-close-btn"
+        id="close-game-modal-btn"
+        aria-label="Cerrar minijuegos"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="admin-dash-header" style="margin-bottom:1rem;">
+        <div>
+          <span class="register-eyebrow">Zona divertida</span>
+          <h2 class="account-modal-title" id="game-modal-title">Juegos Wanju Valerio</h2>
+        </div>
+        <div class="admin-dash-tabs" role="tablist" aria-label="Elegir minijuego">
+          <button type="button" class="dash-tab-btn is-active" id="game-tab-catch" role="tab" aria-selected="true">
+            🧸 Atrapa Coleccionables
+          </button>
+          <button type="button" class="dash-tab-btn" id="game-tab-memory" role="tab" aria-selected="false">
+            🃏 Memorama
+          </button>
+        </div>
+      </div>
+
+      <!-- JUEGO 1: ATRAPA COLECCIONABLES -->
+      <div id="game-pane-catch">
+        <div class="game-hud">
+          <div class="game-stat"><span>Puntos</span><strong id="catch-score">0</strong></div>
+          <div class="game-stat"><span>Tiempo</span><strong id="catch-time">30s</strong></div>
+          <div class="game-stat"><span>Récord</span><strong id="catch-best">0</strong></div>
+        </div>
+
+        <div class="catch-stage">
+          <canvas id="catch-canvas" width="520" height="330" aria-label="Juego Atrapa Coleccionables"></canvas>
+          <div class="catch-overlay" id="catch-overlay">
+            <h3 id="catch-overlay-title">¡Atrapa los juguetes y dulces!</h3>
+            <p id="catch-overlay-msg">Mueve la canasta con el mouse, tu dedo o las flechas ← →. ¡Evita las bombas 💣!</p>
+            <button type="button" class="btn btn-primary" id="catch-start-btn">¡Comenzar a jugar!</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- JUEGO 2: MEMORAMA WANJU -->
+      <div id="game-pane-memory" hidden>
+        <div class="game-hud">
+          <div class="game-stat"><span>Movimientos</span><strong id="memory-moves">0</strong></div>
+          <div class="game-stat"><span>Parejas</span><strong id="memory-pairs">0 / 6</strong></div>
+          <button type="button" class="btn btn-primary admin-btn-sm" id="memory-restart-btn">Reiniciar</button>
+        </div>
+
+        <div class="memory-grid" id="memory-grid" aria-label="Tablero de Memorama"></div>
+        <p class="memory-win-msg" id="memory-win-msg" hidden></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de confirmación -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- =========================================================
+       MODAL: CALIFICACIONES CON ESTRELLAS Y RECOMENDACIONES
+       Se abre desde el símbolo de estrella (★) hasta arriba
+       ========================================================= -->
+  <div
+    class="modal-backdrop"
+    id="reviews-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="reviews-heading"
+    hidden
+  >
+    <div class="account-modal-card reviews-modal-card" role="document">
+      <button
+        type="button"
+        class="modal-close-btn"
+        id="close-reviews-modal-btn"
+        aria-label="Cerrar calificaciones y recomendaciones"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="reviews-header">
+        <div>
+          <span class="register-eyebrow">Opiniones reales</span>
+          <h2 class="reviews-title" id="reviews-heading">Calificaciones y Recomendaciones</h2>
+          <p class="reviews-subtitle">Conoce lo que opinan nuestras clientas y compártenos tu experiencia.</p>
+        </div>
+
+        <div class="reviews-summary-card" aria-live="polite">
+          <div class="reviews-score-col">
+            <strong class="reviews-avg-score" id="reviews-avg-score">5.0</strong>
+            <div class="reviews-avg-stars" id="reviews-avg-stars" aria-label="Calificación promedio">★★★★★</div>
+            <span class="reviews-total-count" id="reviews-total-count">3 recomendaciones</span>
+          </div>
+          <div class="reviews-bars-col" id="reviews-rating-bars" aria-label="Gráfica de calificaciones por estrellas">
+            <!-- Barras de 5 a 1 estrellas renderizadas por js/app.js -->
+          </div>
+        </div>
+      </div>
+
+      <div class="reviews-layout">
+        <!-- Lista de recomendaciones -->
+        <div class="reviews-list" id="reviews-list" aria-live="polite">
+          <!-- Renderizado desde js/app.js -->
+        </div>
+
+        <!-- Formulario para calificar con estrellas y dejar recomendación -->
+        <form class="review-form-card" id="review-form" novalidate>
+          <h3 class="review-form-title">Déjanos tu calificación</h3>
+
+          <div class="form-field">
+            <label>¿Cuántas estrellas nos das?</label>
+            <div class="star-picker" id="star-picker" role="radiogroup" aria-label="Calificación en estrellas">
+              <button type="button" class="star-btn is-filled" data-value="1" aria-label="1 estrella">★</button>
+              <button type="button" class="star-btn is-filled" data-value="2" aria-label="2 estrellas">★</button>
+              <button type="button" class="star-btn is-filled" data-value="3" aria-label="3 estrellas">★</button>
+              <button type="button" class="star-btn is-filled" data-value="4" aria-label="4 estrellas">★</button>
+              <button type="button" class="star-btn is-filled" data-value="5" aria-label="5 estrellas">★</button>
+              <span class="star-picker-label" id="star-picker-label">5 estrellas · ¡Excelente!</span>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="review-author">Tu nombre</label>
+            <input type="text" id="review-author" placeholder="Ej. Mariana López" required />
+            <span class="field-error" id="err-review-author" aria-live="polite"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="review-comment">Tu recomendación</label>
+            <textarea
+              id="review-comment"
+              rows="3"
+              placeholder="Cuéntanos qué te pareció tu pedido, la atención o el envío..."
+              required
+            ></textarea>
+            <span class="field-error" id="err-review-comment" aria-live="polite"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary register-submit-btn">
+            Publicar recomendación
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: BUZÓN DE DUDAS PARA CLIENTAS
+       ========================================================= -->
+  <div
+    class="modal-backdrop"
+    id="questions-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="questions-modal-title"
+    hidden
+  >
+    <div class="account-modal-card reviews-modal-card" role="document">
+      <button
+        type="button"
+        class="modal-close-btn"
+        id="close-questions-modal-btn"
+        aria-label="Cerrar buzón de dudas"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="reviews-header">
+        <div>
+          <span class="register-eyebrow">Atención a clientas</span>
+          <h2 class="reviews-title" id="questions-modal-title">¿Tienes alguna duda?</h2>
+          <p class="reviews-subtitle">Escríbenos tu pregunta aquí y revisa las dudas ya respondidas.</p>
+        </div>
+      </div>
+
+      <div class="reviews-layout">
+        <!-- Dudas enviadas y respuestas -->
+        <div class="reviews-list" id="public-questions-list" aria-live="polite">
+          <!-- Renderizado desde js/app.js -->
+        </div>
+
+        <!-- Formulario para enviar duda -->
+        <form class="review-form-card" id="question-form" novalidate>
+          <h3 class="review-form-title">Envía tu duda</h3>
+
+          <div class="form-field">
+            <label for="question-author">Tu nombre</label>
+            <input type="text" id="question-author" placeholder="Ej. Camila Hernández" required />
+            <span class="field-error" id="err-question-author" aria-live="polite"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="question-contact">WhatsApp o teléfono <span class="label-optional">(opcional)</span></label>
+            <input type="tel" id="question-contact" placeholder="Ej. 276 123 4567" />
+          </div>
+
+          <div class="form-field">
+            <label for="question-text">Escribe tu duda</label>
+            <textarea
+              id="question-text"
+              rows="3"
+              placeholder="Pregunta sobre entregas, colores, envíos a República Mexicana o disponibilidad..."
+              required
+            ></textarea>
+            <span class="field-error" id="err-question-text" aria-live="polite"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary register-submit-btn">
+            Enviar duda
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       FOOTER CON DATOS IMPORTANTES Y WHATSAPP
+       ========================================================= -->
+  <footer class="site-footer" id="contacto">
+    <div class="container footer-grid">
+      <!-- Columna 1: Marca -->
+      <div class="footer-brand-col">
+        <div class="footer-brand-header">
+          <img src="assets/images/logo.svg" alt="Logo Wanju Valerio" width="44" height="44" class="footer-logo" id="footer-logo-img" />
+          <div>
+            <h2 class="footer-brand-name" id="footer-store-name">Wanju Valerio</h2>
+            <p class="footer-brand-sub">Catálogo de Regalos y Coleccionables</p>
+          </div>
+        </div>
+        <p class="footer-desc">
+          Encuentra tus favoritos en armables, dulces, squishy, juguetes, peluches y tarjetas coleccionables. Haz tu selección en el carrito y realiza tu pedido directo por WhatsApp.
+        </p>
+      </div>
+
+      <!-- Columna 2: Categorías rápidas -->
+      <div class="footer-links-col">
+        <h3 class="footer-heading">Categorías</h3>
+        <ul class="footer-category-links" id="footer-category-links">
+          <!-- Enlaces dinámicos a categorías -->
+        </ul>
+      </div>
+
+      <!-- Columna 3: Datos importantes (sin redes sociales) -->
+      <div class="footer-info-col">
+        <h3 class="footer-heading">Datos importantes</h3>
+        <ul class="footer-important-list">
+          <li><strong>Entregas locales:</strong> Libres y 32 puntos en Tlaxcala, Puebla y Veracruz.</li>
+          <li><strong>Envíos nacionales:</strong> Exclusivo dentro de la República Mexicana.</li>
+          <li><strong>Cómo pedir:</strong> Agrega al carrito, crea tu cuenta y envía tu pedido por WhatsApp.</li>
+          <li><strong>Disponibilidad:</strong> Confirmación directa con tu asesor al recibir tu pedido.</li>
+        </ul>
+        <button type="button" class="footer-dudas-btn" id="footer-open-questions-btn">
+          ¿Tienes una duda? Escríbenos aquí
+        </button>
+      </div>
+
+      <!-- Columna 4: Contacto directo por WhatsApp -->
+      <div class="footer-wa-col">
+        <div class="footer-wa-card">
+          <div class="footer-wa-badge">
+            <span class="wa-pulse-dot" aria-hidden="true"></span>
+            Asesor: <span id="footer-advisor-name">Emanuel</span>
+          </div>
+          <h3 class="footer-wa-title">¿Tienes dudas o quieres pedir?</h3>
+          <p class="footer-wa-text">Escríbele a tu asesor Emanuel por WhatsApp y te ayudamos con disponibilidad, colores y envíos.</p>
+          <a
+            href="https://wa.me/522761222946"
+            id="footer-whatsapp-link"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-whatsapp footer-wa-btn"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.88 11.88 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.18-3.47-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.52-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 6.99c0 5.45-4.44 9.88-9.89 9.88Zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.48-1.75-1.65-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/>
+            </svg>
+            Chatear con Emanuel por WhatsApp
+          </a>
+          <p class="footer-wa-number" id="footer-whatsapp-display">+52 276 122 2946</p>
+          <p class="footer-wa-hours" id="footer-whatsapp-hours">Lun a Sáb · 10:00 – 20:00</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>© <span id="current-year">2026</span> <span id="footer-copy-name">Wanju Valerio</span>. Todos los derechos reservados.</p>
+        <button type="button" class="footer-admin-link" id="open-admin-login-btn" aria-label="Acceso privado">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span>Acceso</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts (sin type="module" para que funcione al abrir index.html directamente) -->
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
