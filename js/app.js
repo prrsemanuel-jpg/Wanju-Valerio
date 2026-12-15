@@ -2760,7 +2760,7 @@
   }
 
   function populateDesignForm() {
-    const currentLogo = STORE_CONFIG.logo || "assets/images/logo.svg";
+    const currentLogo = STORE_CONFIG.logo || "assets/images/logo.png";
     const currentBanner = STORE_CONFIG.banner || "assets/images/banner-hero.jpg";
     state.designLogoDraft = currentLogo;
     state.designBannerDraft = currentBanner;
@@ -2785,7 +2785,7 @@
       tagline: els.designStoreTagline.value.trim(),
       displayFont: els.designFontSelect.value,
       primaryColor: els.designPrimaryColor.value,
-      logo: state.designLogoDraft || "assets/images/logo.svg",
+      logo: state.designLogoDraft || "assets/images/logo.png",
       banner: state.designBannerDraft || "assets/images/banner-hero.jpg",
       whatsappNumber: els.designWaNumber.value.replace(/\D/g, "") || STORE_CONFIG.whatsappNumber,
       whatsappHours: els.designWaHours.value.trim()

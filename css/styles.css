@@ -144,19 +144,18 @@ a {
 }
 
 .welcome-emblem {
-  width: 80px;
-  height: 80px;
+  width: 96px;
+  height: 96px;
   margin: 0 auto 1rem;
   border-radius: 22px;
   overflow: hidden;
-  background: var(--color-primary-soft);
-  box-shadow: var(--shadow-sm);
+  background: transparent;
 }
 
 .welcome-emblem img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .welcome-title {
@@ -250,12 +249,12 @@ a {
    ========================================================================== */
 .site-banner {
   position: relative;
-  min-height: 315px;
+  min-height: clamp(190px, 34vw, 460px);
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
   overflow: hidden;
-  background: linear-gradient(135deg, #fff6ea 0%, #ffe9df 55%, #fde4dc 100%);
+  background: #77ccff;
   border-bottom: 1px solid var(--color-border);
 }
 
@@ -280,9 +279,9 @@ a {
   background:
     linear-gradient(
       180deg,
-      rgba(255, 251, 245, 0.55) 0%,
-      rgba(255, 251, 245, 0.14) 42%,
-      rgba(255, 245, 238, 0.04) 100%
+      rgba(15, 35, 65, 0.14) 0%,
+      rgba(255, 255, 255, 0) 36%,
+      rgba(255, 255, 255, 0) 100%
     );
 }
 
@@ -293,9 +292,9 @@ a {
   flex-direction: column;
   justify-content: flex-start;
   flex: 1;
-  padding-top: 1.45rem;
-  padding-bottom: 1.45rem;
-  gap: 1.35rem;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+  gap: 1rem;
 }
 
 .banner-top-bar {
@@ -326,20 +325,20 @@ a {
 }
 
 .logo-frame {
-  width: 58px;
-  height: 58px;
+  width: 62px;
+  height: 62px;
   border-radius: 16px;
   overflow: hidden;
   flex-shrink: 0;
   display: grid;
   place-items: center;
-  background: var(--color-primary-soft);
+  background: transparent;
 }
 
 .logo-frame img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .logo-caption {
@@ -355,19 +354,19 @@ a {
 /* Parte superior derecha: Nombre de la página */
 .banner-brand {
   text-align: right;
-  background: rgba(255, 255, 255, 0.86);
+  background: rgba(255, 255, 255, 0.9);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.92);
-  border-radius: 22px;
-  padding: 0.75rem 1.35rem;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  padding: 0.55rem 1.1rem;
   box-shadow: var(--shadow-sm);
 }
 
 .site-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.65rem, 3.4vw, 2.55rem);
+  font-size: clamp(1.2rem, 2.3vw, 1.85rem);
   font-weight: 800;
   letter-spacing: -0.025em;
   line-height: 1.05;
@@ -375,8 +374,8 @@ a {
 }
 
 .site-tagline {
-  margin: 0.28rem 0 0;
-  font-size: 0.9rem;
+  margin: 0.2rem 0 0;
+  font-size: 0.8rem;
   font-weight: 600;
   color: var(--color-ink-muted);
 }
